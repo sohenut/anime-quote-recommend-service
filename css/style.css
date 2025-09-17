@@ -1,0 +1,12 @@
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 결과 카드가 나타날 때 부드러운 애니메이션 효과 */
+#quote-result.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+#quote-result {
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}

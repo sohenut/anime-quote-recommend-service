@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>애니메이션 명대사 추천</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.1"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white font-['Noto_Sans_KR'] min-h-screen flex flex-col items-center p-4">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-gray-900/80 backdrop-blur-sm shadow-lg z-10">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-sky-400">나의 최애 명대사</h1>
+            <button id="login-btn" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-full transition-colors duration-300">
+                로그인
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col items-center justify-center w-full max-w-2xl mx-auto pt-24 text-center flex-grow">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl w-full border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4 text-sky-300">당신의 마음을 울릴 명대사를 찾아드려요</h2>
+            <p class="mb-6 text-gray-400">오늘 어떤 일이 있었나요? 어떤 기분인가요?<br>당신의 이야기를 들려주시면, 꼭 맞는 명대사를 찾아드릴게요.</p>
+            
+            <textarea id="user-input" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-sky-500 focus:outline-none transition" rows="3" placeholder="예: 새로운 도전을 앞두고 있어서 용기가 필요해"></textarea>
+            
+            <!-- ✨ Progress Bar Section (New) -->
+            <div id="loading-container" class="mt-6 text-center">
+                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-sky-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p id="progress-text" class="text-sm text-gray-400 mt-2">AI 모델을 준비하고 있어요...</p>
+            </div>
+
+            <button id="get-quote-btn" class="mt-6 bg-sky-500 hover:bg-sky-600 disabled:bg-gray-500 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-full transition-all duration-300 w-full flex items-center justify-center shadow-lg">
+                <span id="button-text">명대사 찾기</span>
+                <div id="loading-spinner" class="hidden w-5 h-5 border-t-2 border-white border-solid rounded-full animate-spin"></div>
+            </button>
+        </div>
+
+        <div id="quote-result" class="mt-8 bg-gray-800 p-8 rounded-2xl shadow-2xl w-full hidden border border-gray-700">
+            <blockquote class="text-center">
+                <p id="quote-text" class="text-xl md:text-2xl italic mb-4 leading-relaxed"></p>
+                <cite id="quote-source" class="text-gray-400 not-italic"></cite>
+            </blockquote>
+        </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
